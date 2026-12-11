@@ -3,7 +3,7 @@
 The goal of this project is to test whether co-essentiality, the correlation of genes’ CRISPR dependency profiles across DepMap cancer cell lines, recovers a single well-annotated metabolic pathway, de novo pyrimidine synthesis, and to use it to prioritize genes with a previously unrecognized functional association with that pathway. Co-essentiality is treated as a hypothesis-generating tool: the output is a ranked, evidence-annotated list of candidate genes and a proposed experiment to test the top candidate, not an assignment of function.
 
 # Data to download:
-From the Depmap website (https://depmap.org/portal/data_page/?tab=currentRelease), download:
+Data are provided in the CoCalc P00_Final_Project_Data folder but can also be downloaded from the Depmap website (https://depmap.org/portal/data_page/?tab=currentRelease) as follows:
 
 CRISPRGeneEffect.csv (CRISPR Screen tab)
 
