@@ -2,6 +2,13 @@
 
 The goal of this project is to test whether co-essentiality, the correlation of genes’ CRISPR dependency profiles across DepMap cancer cell lines, recovers a single well-annotated metabolic pathway, de novo pyrimidine synthesis, and to use it to prioritize genes with a previously unrecognized functional association with that pathway. Co-essentiality is treated as a hypothesis-generating tool: the output is a ranked, evidence-annotated list of candidate genes and a proposed experiment to test the top candidate, not an assignment of function.
 
+# Data to download:
+From the Depmap website (https://depmap.org/portal/data_page/?tab=currentRelease), download:
+
+CRISPRGeneEffect.csv (CRISPR Screen tab)
+
+Model.csv (Model, Conditions, and Mapping tab)
+
 # Pipeline Usage
 There are 3 R scripts in the pipeline to complete 3 steps of analysis resulting in a Pearson correlation plot of genes in the pyrimidine pathway, downstream nucleotide genes and candidate genes that are not part of the pathway but correlate with the genes in it (the main output figure). To run the pipeline follow the commands below in the terminal:
 
@@ -28,3 +35,5 @@ Main output: heatmap1_pathway_k*.png/.pdf and heatmap2_with_candidates_k*.png/.p
 
 Step 4: PRISM drug check
 This is not a coding part. For the top candidate genes, I used the DepMap portal and plotted the genes CRISPR effects and the PRISM drug screen AUC for drugs that target the de novo pyrimidine pathway (brequinar, teriflunomide, fluorouracil). This acted as a validation step along with literature search to potentially explain if a functional link is possible.
+
+common.R: holds the functions that all three steps share, so every step loads and processes the DepMap data in exactly the same way. It reads the command-line options and the two DepMap files, and cleans the data: removing genes and cell lines with many missing values, filling the remaining gaps, and dropping low-variance genes. It also removes the confounders by subtracting lineage means and the top principal components. It is not run on each own.
