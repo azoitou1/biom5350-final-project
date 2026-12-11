@@ -10,9 +10,8 @@ CRISPRGeneEffect.csv (CRISPR Screen tab)
 Model.csv (Model, Conditions, and Mapping tab)
 
 # Pipeline Usage
+Packages required to install in R: install.packages(c("data.table", "irlba", "pheatmap"))   
 There are 3 R scripts in the pipeline to complete 3 steps of analysis resulting in a Pearson correlation plot of genes in the pyrimidine pathway, downstream nucleotide genes and candidate genes that are not part of the pathway but correlate with the genes in it (the main output figure). To run the pipeline follow the commands below in the terminal:
-
-install.packages(c("data.table", "irlba", "pheatmap"))   
 
 Rscript step1_coherence_test.R --effect CRISPRGeneEffect.csv --model Model.csv
 
