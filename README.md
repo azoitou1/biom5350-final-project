@@ -4,10 +4,15 @@ The goal of this project is to test whether co-essentiality, the correlation of 
 
 # Pipeline Usage
 There are 3 R scripts in the pipeline to complete 3 steps of analysis resulting in a Pearson correlation plot of genes in the pyrimidine pathway, downstream nucleotide genes and candidate genes that are not part of the pathway but correlate with the genes in it (the main output figure). To run the pipeline follow the commands below in the terminal:
+
 install.packages(c("data.table", "irlba"))   # optional, but much faster loading and PCA
+
 Rscript step1_coherence_test.R --effect CRISPRGeneEffect.csv --model Model.csv
+
 Rscript step2_module_expansion.R --effect CRISPRGeneEffect.csv --model Model.csv
+
 install.packages("pheatmap")
+
 Rscript step3_heatmaps.R --effect CRISPRGeneEffect.csv --model Model.csv --step2 step2_results --k 0 5
 
 # Pipeline Description
