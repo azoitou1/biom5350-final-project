@@ -21,19 +21,19 @@ Rscript step2_module_expansion.R --effect CRISPRGeneEffect.csv --model Model.csv
 Rscript step3_heatmaps.R --effect CRISPRGeneEffect.csv --model Model.csv --step2 step2_results --k 0 5
 
 # Pipeline Description
-Step 1 (step1_coherence_test.R):
+**Step 1 (step1_coherence_test.R):**
 Tests whether the core pyrimidine genes (CAD, DHODH, UMPS) have more similar dependency profiles than random gene sets, after removing lineage effects and other confounding factors (like cell-line dependent effects of dependence on OXPHOS or growth rate by removing principal components). It's repeated with 0, 3, 5 and 10 components removed so we can see how much the result depends on the correction.
 Main output: coherence_summary.csv, with the observed mean correlation, the random-set distribution and an empirical p-value for each k (number of principal components removed).
 
-Step 2 (step2_module_expansion.R):
+**Step 2 (step2_module_expansion.R):**
 Correlates every gene with the core genes' average profile and keeps genes that are strongly and significantly correlated and among the top 20 neighbours of at least two core genes. Kept genes are labelled as known pathway (downstream nucleotide pathways, salvage, core), positive control (CoQ genes) or candidate, and checked for consistency across correction settings.
 Main output: shortlist_across_k.csv, a ranked list of co-dependent genes; candidates that pass at every corrected k are the strongest (k of 0,3,5,10 are displayed).
 
-Step 3 (step3_heatmaps.R):
+**Step 3 (step3_heatmaps.R):**
 Draws clustered correlation heatmaps (average linkage on 1 − r) of the core and extended pathway genes, then of the same genes plus the top step 2 candidates. Where each candidate sits in the tree shows whether it groups with the core enzymes or with DHODH's mitochondrial (CoQ) side.
 Main output: heatmap1_pathway_k*.png/.pdf and heatmap2_with_candidates_k*.png/.pdf, with the matching correlation tables.
 
-Step 4: PRISM drug check
+**Step 4: PRISM drug check**
 This is not a coding part. For the top candidate genes, I used the DepMap portal and plotted the genes CRISPR effects and the PRISM drug screen AUC for drugs that target the de novo pyrimidine pathway (brequinar, teriflunomide, fluorouracil). This acted as a validation step along with literature search to potentially explain if a functional link is possible.
 
-common.R: holds the functions that all three steps share, so every step loads and processes the DepMap data in exactly the same way. It reads the command-line options and the two DepMap files, and cleans the data: removing genes and cell lines with many missing values, filling the remaining gaps, and dropping low-variance genes. It also removes the confounders by subtracting lineage means and the top principal components. It is not run on each own.
+**common.R:** holds the functions that all three steps share, so every step loads and processes the DepMap data in exactly the same way. It reads the command-line options and the two DepMap files, and cleans the data: removing genes and cell lines with many missing values, filling the remaining gaps, and dropping low-variance genes. It also removes the confounders by subtracting lineage means and the top principal components. It is not run on each own.
