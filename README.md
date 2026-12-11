@@ -27,3 +27,6 @@ Main output: shortlist_across_k.csv, a ranked list of co-dependent genes; candid
 Step 3 (step3_heatmaps.R):
 Draws clustered correlation heatmaps (average linkage on 1 − r) of the core and extended pathway genes, then of the same genes plus the top step 2 candidates. Where each candidate sits in the tree shows whether it groups with the core enzymes or with DHODH's mitochondrial (CoQ) side.
 Main output: heatmap1_pathway_k*.png/.pdf and heatmap2_with_candidates_k*.png/.pdf, with the matching correlation tables.
+
+Step 4: PRISM drug check
+This is not a coding part. For the top candidate genes, I used the DepMap portal and plotted the genes CRISPR effects and the PRISM drug screen AUC for drugs that target the de novo pyrimidine pathway (brequinar, teriflunomide, fluorouracil). This acted as a validation step along with literature search to potentially explain if a functional link is possible.
