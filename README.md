@@ -9,6 +9,8 @@ CRISPRGeneEffect.csv (CRISPR Screen tab)
 
 Model.csv (Model, Conditions, and Mapping tab)
 
+**Note:** The files need to be in the folder that the code is in but if they are at a different folder, the location can be specified after --effect and after --model.
+
 # Pipeline Usage
 **R version:** R version 4.4.2 (2024-10-31)
 
